@@ -16,19 +16,20 @@
 </head>
 <body>
 
-  <!-- IMAGE SEQUENCE INTRO (visuals + your details appear together as the eye opens) -->
+  <!-- VIDEO INTRO -->
   <div id="eye-intro">
-    <div class="sequence-intro-wrap">
-      <div class="sequence-visuals" id="sequenceVisuals">
-        <img src="raghu.jpeg" alt="Raghu Ram" class="sequence-bg-photo"/>
-        <canvas id="hero-canvas"></canvas>
-        <div class="sequence-overlay" id="sequenceOverlay"></div>
-      </div>
-      <div class="sequence-reveal-host" id="sequenceRevealHost" aria-hidden="true"></div>
-      <p class="sequence-scroll-hint" id="sequenceScrollHint">Scroll — open your eyes</p>
-      <div class="loading-text" id="loadingText" aria-live="polite">
-        <span class="loading-label">Loading Portfolio</span>
-        <div class="loading-dots"><span></span><span></span><span></span></div>
+    <div class="video-intro-wrap">
+      <img src="raghu.jpeg" alt="Raghu Ram" class="video-bg-photo"/>
+      <video id="introVideo" src="myvideo.mp4" muted playsinline preload="auto"></video>
+      <div class="video-overlay"></div>
+      <div class="intro-center">
+        <div class="intro-name">Raghu Ram <span>Nallabati</span></div>
+        <div class="intro-role">Software Developer</div>
+        <button id="enterBtn" class="enter-btn">Enter Portfolio <i class="fas fa-arrow-right"></i></button>
+        <div class="loading-text" id="loadingText">
+          <span class="loading-label">Loading...</span>
+          <div class="loading-dots"><span></span><span></span><span></span></div>
+        </div>
       </div>
     </div>
   </div>

@@ -3,11 +3,12 @@ window.addEventListener('load', () => {
   const video = document.getElementById('introVideo');
   const eyeIntro = document.getElementById('eye-intro');
   const portfolio = document.getElementById('portfolio');
-  const loadingLabel = document.getElementById('loadingText').querySelector('.loading-label');
+  const enterBtn = document.getElementById('enterBtn');
+  const loadingText = document.getElementById('loadingText');
 
   document.body.style.overflow = 'hidden';
 
-  // Preload portfolio in background
+  // Preload portfolio silently in background
   portfolio.classList.remove('hidden');
   portfolio.style.visibility = 'hidden';
   portfolio.style.position = 'fixed';
@@ -27,31 +28,26 @@ window.addEventListener('load', () => {
     }, 600);
   }
 
-  // Try autoplay
-  const playPromise = video.play();
-  if (playPromise !== undefined) {
-    playPromise.then(() => {
-      video.addEventListener('timeupdate', () => {
-        if (video.duration && video.currentTime >= video.duration * 0.5) {
-          loadingLabel.textContent = 'Welcome, Raghu Ram ✦';
-        }
-      });
+  // Show enter button once page is ready
+  window.addEventListener('DOMContentLoaded', () => {});
+  enterBtn.style.display = 'inline-flex';
+  loadingText.style.display = 'none';
+
+  enterBtn.addEventListener('click', () => {
+    enterBtn.style.display = 'none';
+    loadingText.style.display = 'flex';
+
+    video.play().then(() => {
       video.addEventListener('ended', revealPortfolio);
+      // Fallback if video stalls
+      setTimeout(revealPortfolio, (video.duration || 5) * 1000 + 2000);
     }).catch(() => {
-      // Autoplay blocked — show tap to continue
-      loadingLabel.textContent = 'Tap anywhere to enter';
-      eyeIntro.style.cursor = 'pointer';
-      eyeIntro.addEventListener('click', () => {
-        video.play().then(() => {
-          video.addEventListener('ended', revealPortfolio);
-        }).catch(revealPortfolio);
-      }, { once: true });
+      // Video won't play — go straight to portfolio
+      revealPortfolio();
     });
-  }
+  });
 
   video.addEventListener('error', revealPortfolio);
-  // Hard fallback
-  setTimeout(() => { if (eyeIntro.style.display !== 'none') revealPortfolio(); }, 15000);
 });
 
 // ===== INIT PORTFOLIO =====
