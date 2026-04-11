@@ -9,20 +9,26 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <script>emailjs.init('de5UliykvBKTEmdJE');</script>
-
+  
+  <!-- GSAP + ScrollTrigger (CDN) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 </head>
 <body>
 
-  <!-- VIDEO INTRO -->
+  <!-- IMAGE SEQUENCE INTRO (visuals + your details appear together as the eye opens) -->
   <div id="eye-intro">
-    <div class="video-intro-wrap">
-      <img src="raghu.jpeg" alt="Raghu Ram" class="video-bg-photo"/>
-      <video id="introVideo" src="myvideo.mp4" muted playsinline preload="auto"></video>
-      <div class="video-overlay"></div>
-      <div class="intro-center">
-        <div class="intro-name">Raghu Ram <span>Nallabati</span></div>
-        <div class="intro-role">&lt; Software Developer /&gt;</div>
-        <button id="enterBtn" class="enter-btn">Enter Portfolio <i class="fas fa-arrow-right"></i></button>
+    <div class="sequence-intro-wrap">
+      <div class="sequence-visuals" id="sequenceVisuals">
+        <img src="raghu.jpeg" alt="Raghu Ram" class="sequence-bg-photo"/>
+        <canvas id="hero-canvas"></canvas>
+        <div class="sequence-overlay" id="sequenceOverlay"></div>
+      </div>
+      <div class="sequence-reveal-host" id="sequenceRevealHost" aria-hidden="true"></div>
+      <p class="sequence-scroll-hint" id="sequenceScrollHint">Scroll — open your eyes</p>
+      <div class="loading-text" id="loadingText" aria-live="polite">
+        <span class="loading-label">Loading Portfolio</span>
+        <div class="loading-dots"><span></span><span></span><span></span></div>
       </div>
     </div>
   </div>
