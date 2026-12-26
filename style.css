@@ -578,6 +578,9 @@ body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-ser
 .cert-link:hover { color: var(--accent); }
 /* stacked emails in about info grid */
 .info-emails { display: flex; flex-direction: column; gap: 0.15rem; }
+/* company location badge */
+.company-location { margin-left: 0.75rem; font-size: 0.8rem; color: var(--text2); }
+.company-location i { margin-right: 0.25rem; }
 .cert-brand-logo { height: 28px; width: 100px; object-fit: contain; flex-shrink: 0; }
 .servicenow-cert .cert-brand-logo { filter: none; opacity: 1; }
 
