@@ -378,14 +378,15 @@ body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-ser
 
 /* ===== ABOUT ===== */
 .about-section { background: var(--bg2); }
-.about-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 4rem; align-items: start; }
-.about-photo-frame { position: relative; width: fit-content; }
-.about-photo { width: 280px; height: 340px; object-fit: cover; object-position: top; border-radius: 16px; position: relative; z-index: 1; }
+.about-grid { display: grid; grid-template-columns: auto 1.5fr; gap: 4rem; align-items: start; }
+.about-photo-col { display: flex; flex-direction: column; align-items: flex-start; width: fit-content; }
+.about-photo-frame { position: relative; width: 300px; }
+.about-photo { width: 300px; height: 380px; object-fit: cover; object-position: top center; border-radius: 16px; position: relative; z-index: 1; display: block; }
 .about-photo-border { position: absolute; inset: -8px; border-radius: 20px; border: 2px solid var(--accent); z-index: 0; }
-.about-stats { display: flex; gap: 1rem; margin-top: 1.5rem; }
-.stat-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1rem; text-align: center; flex: 1; }
+.about-stats { display: flex; gap: 0.75rem; margin-top: 1.5rem; width: 300px; box-sizing: border-box; }
+.stat-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1rem 0.5rem; text-align: center; flex: 1; min-width: 0; }
 .stat-num { display: block; font-size: 1.8rem; font-weight: 800; color: var(--accent); }
-.stat-label { font-size: 0.75rem; color: var(--text2); text-transform: uppercase; letter-spacing: 1px; }
+.stat-label { font-size: 0.65rem; color: var(--text2); text-transform: uppercase; letter-spacing: 0.5px; }
 .about-desc { color: var(--text2); line-height: 1.8; margin-bottom: 1.2rem; }
 .about-desc strong { color: var(--text); }
 .about-info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin: 1.5rem 0; }
@@ -483,12 +484,13 @@ body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-ser
 .edu-year { color: var(--accent2); font-size: 0.8rem; margin-bottom: 0.5rem; }
 .edu-score { font-size: 0.85rem; color: var(--text2); }
 .edu-score strong { color: var(--accent); }
-.cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+.cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
 .cert-card {
   background: var(--card); border: 1px solid var(--border); border-radius: 12px;
   padding: 1.2rem 1.5rem; display: flex; align-items: center; gap: 1rem;
-  transition: all 0.3s; font-size: 0.9rem; color: var(--text2);
+  transition: all 0.3s; font-size: 0.9rem; color: var(--text2); overflow: hidden;
 }
+.cert-card span { overflow: hidden; }
 .cert-card:hover { border-color: var(--accent); color: var(--text); transform: translateX(4px); }
 .cert-card i { color: var(--accent); font-size: 1.2rem; flex-shrink: 0; }
 
@@ -522,6 +524,62 @@ body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-ser
 .footer { background: var(--bg2); border-top: 1px solid var(--border); padding: 2rem; text-align: center; }
 .footer p { color: var(--text2); font-size: 0.9rem; }
 .footer-sub { font-size: 0.8rem; margin-top: 0.4rem; }
+
+/* ===== ACHIEVEMENTS ===== */
+.achievements-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+.achievement-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2rem;
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.achievement-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px var(--glow);
+  border-color: var(--accent);
+}
+.achievement-icon {
+  width: 56px;
+  height: 56px;
+  min-width: 56px;
+  background: rgba(108,99,255,0.12);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  color: var(--accent);
+}
+.achievement-info h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
+.achievement-info p { color: var(--text2); font-size: 0.9rem; line-height: 1.6; }
+.achievement-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+.achievement-link:hover { opacity: 0.75; }
+@media(max-width:768px) { .achievements-grid { grid-template-columns: 1fr; } .achievement-card { flex-direction: column; } }
+
+/* ===== PROJECT STATUS: COMPANY TAG ===== */
+.project-status.company-tag { background: rgba(167,139,250,0.1); color: var(--accent2); border: 1px solid rgba(167,139,250,0.3); }
+
+/* ===== CERT LINKS ===== */
+.cert-link { color: var(--text); text-decoration: none; transition: color 0.2s; }
+.cert-link:hover { color: var(--accent); }
+/* stacked emails in about info grid */
+.info-emails { display: flex; flex-direction: column; gap: 0.15rem; }
+.cert-brand-logo { height: 28px; width: 100px; object-fit: contain; flex-shrink: 0; }
+.servicenow-cert .cert-brand-logo { filter: none; opacity: 1; }
 
 /* ===== REVEAL ANIMATION ===== */
 .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
