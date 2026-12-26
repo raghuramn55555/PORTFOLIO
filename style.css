@@ -11,6 +11,22 @@
   --card: #12121e;
   --border: rgba(108,99,255,0.2);
   --glow: rgba(108,99,255,0.4);
+  --nav-bg: rgba(10,10,15,0.95);
+  --shadow: rgba(0,0,0,0.3);
+}
+[data-theme="light"] {
+  --bg: #f5f5ff;
+  --bg2: #eeeeff;
+  --bg3: #e8e8fa;
+  --accent: #6c63ff;
+  --accent2: #7c3aed;
+  --text: #1a1a2e;
+  --text2: #4a4a6a;
+  --card: #ffffff;
+  --border: rgba(108,99,255,0.25);
+  --glow: rgba(108,99,255,0.2);
+  --nav-bg: rgba(245,245,255,0.95);
+  --shadow: rgba(108,99,255,0.1);
 }
 html { scroll-behavior: smooth; }
 body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; overflow-x: hidden; }
@@ -274,7 +290,7 @@ body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-ser
   position: fixed; top: 0; left: 0; right: 0; z-index: 100;
   display: flex; align-items: center; justify-content: space-between;
   padding: 1rem 2rem;
-  background: rgba(10,10,15,0.85); backdrop-filter: blur(12px);
+  background: var(--nav-bg); backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
   transition: all 0.3s;
 }
@@ -583,6 +599,62 @@ body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-ser
 .company-location i { margin-right: 0.25rem; }
 .cert-brand-logo { height: 28px; width: 100px; object-fit: contain; flex-shrink: 0; }
 .servicenow-cert .cert-brand-logo { filter: none; opacity: 1; }
+
+/* ===== THEME TOGGLE ===== */
+.theme-toggle {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 50px;
+  width: 52px;
+  height: 28px;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.3s;
+  flex-shrink: 0;
+}
+.theme-toggle::before {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent);
+  transition: transform 0.3s ease;
+}
+[data-theme="light"] .theme-toggle::before {
+  transform: translateX(24px);
+}
+.theme-toggle .toggle-icon {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.7rem;
+  pointer-events: none;
+}
+.theme-toggle .icon-moon { left: 6px; }
+.theme-toggle .icon-sun  { right: 5px; }
+[data-theme="light"] .icon-moon { opacity: 0.3; }
+[data-theme="light"] .icon-sun  { opacity: 1; }
+[data-theme="dark"]  .icon-moon { opacity: 1; }
+[data-theme="dark"]  .icon-sun  { opacity: 0.3; }
+
+/* ===== LIGHT THEME OVERRIDES ===== */
+[data-theme="light"] body { background: var(--bg); color: var(--text); }
+[data-theme="light"] .hero { background: var(--bg); }
+[data-theme="light"] .section-title { color: var(--text); }
+[data-theme="light"] .skill-category,
+[data-theme="light"] .project-card,
+[data-theme="light"] .edu-card,
+[data-theme="light"] .cert-card,
+[data-theme="light"] .contact-card,
+[data-theme="light"] .achievement-card,
+[data-theme="light"] .stat-card,
+[data-theme="light"] .timeline-content { background: var(--card); box-shadow: 0 4px 20px var(--shadow); }
+[data-theme="light"] .footer { background: var(--bg2); }
+[data-theme="light"] .navbar.scrolled { box-shadow: 0 4px 30px var(--shadow); }
+[data-theme="light"] .hamburger span { background: var(--text); }
 
 /* ===== REVEAL ANIMATION ===== */
 .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
